@@ -1,0 +1,50 @@
+# ==========================================
+# GraphForge - Generated Files
+# ==========================================
+
+# CMake build directories
+/build/
+/**/build/
+**/build/
+
+# Common generated directories
+**/bin/
+
+# Compiled object files and libraries
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+
+# Compiler intermediate files
+*.ii
+*.gcda
+*.gcno
+
+# Generated assembly
+*.s
+
+# ==========================================
+# Extensionless Experiment Executables
+# ==========================================
+
+/experiments/00_environment/hello
+/experiments/00_environment/multi_file/multi_file
+/experiments/00_environment/multi_file/multi_file_static
+/experiments/00_environment/odr_experiment/odr_test
+/experiments/00_environment/odr_experiment/odr_fixed
+
+/experiments/01_cpp_fundamentals/01_types_and_aliases/types_experiment
+
+# ==========================================
+# IDE and Editor Files
+# ==========================================
+
+.vscode/
+.idea/
+*.swp
+*~
+
