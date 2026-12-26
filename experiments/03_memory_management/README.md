@@ -1,17 +1,31 @@
-# Memory Management
+# Stage 03 — Memory Management and Resource Ownership
 
 **Status: Planned.**
 
+Stage 01 introduced storage duration, stack/heap terminology, `new`/`delete`,
+`std::vector`, and a first example of `std::unique_ptr`. This stage studies
+resource management in depth and develops safe ownership practices for larger
+C++ systems.
+
 ## Topics
 
-Stack and heap, object lifetime, RAII, ownership, unique_ptr, shared_ptr, and weak_ptr.
+- Object lifetime, resource lifetime, and ownership contracts.
+- RAII and exception-safe resource acquisition/release.
+- `std::unique_ptr`, `std::shared_ptr`, and `std::weak_ptr`.
+- Copying versus transferring ownership.
+- Rule of Zero, Rule of Three, and Rule of Five.
+- Allocation failure, resource leaks, and invalidated references/pointers.
 
 ## GraphForge application
 
-Manage graph storage and worker/task resources safely.
+Keep graph storage and execution resources under clear ownership. Prefer
+standard-library containers and Rule-of-Zero designs unless a measured and
+well-documented requirement justifies lower-level resource management.
 
 ## Experiment convention
 
-Keep source code and notes in this directory. Put generated executables and other build products in a local `build/` subdirectory, which is excluded by the repository `.gitignore`.
+Keep source code and notes in this directory. Put generated executables and
+other build products in a local `build/` subdirectory, which is excluded by the
+repository `.gitignore`.
 
-See [the full learning path](../../docs/LEARNING_PATH.md) for the curriculum and the expected learning workflow.
+See the [full learning path](../../docs/LEARNING_PATH.md).

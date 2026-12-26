@@ -8,8 +8,9 @@ algorithms on multicore CPUs. The project will begin with a compact sequential
 engine and progressively introduce parallel execution and performance
 optimisation.
 
-> **Project status:** Early development. The C++ learning environment and
-> experiment repository are established. The initial `Graph` interface is
+> **Project status:** Early development. The environment experiments and the
+> first nine C++ fundamentals experiments are complete. The next learning
+> stage is object-oriented programming. The initial `Graph` interface is
 > present in `include/graphforge/graph.hpp`; its CSR implementation and graph
 > algorithms have not yet been completed.
 
@@ -105,6 +106,8 @@ See [the C++ learning path](docs/LEARNING_PATH.md) and
 | Multi-translation-unit compilation and linking | Completed initial set |
 | Header guards and ODR experiments | Completed initial set |
 | CMake executable and library-target experiments | Completed initial set |
+| Stage 01 — C++ fundamentals | Lessons 01–09 implemented and run |
+| Stage 02 — Object-oriented programming | Next learning stage; not started |
 | Graph public interface | Initial declaration created |
 | CSR graph construction | Planned; not implemented |
 | Sequential BFS | Planned |
@@ -112,7 +115,12 @@ See [the C++ learning path](docs/LEARNING_PATH.md) and
 | Thread pool and parallel algorithms | Planned |
 | Automated tests and benchmarks | Planned |
 
-For the next implementation steps, see [the project plan](docs/PROJECT_PLAN.md).
+Classes and objects are deliberately taught in Stage 02, not repeated in Stage 01.
+The Stage 01 stack/heap experiment is an introduction; deeper RAII, ownership,
+and smart-pointer design remain in Stage 03.
+
+For the next learning and implementation steps, see [the C++ learning path](docs/LEARNING_PATH.md)
+and [the project plan](docs/PROJECT_PLAN.md).
 
 ## Building the current experiments
 

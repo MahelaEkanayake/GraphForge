@@ -21,6 +21,23 @@ priority over adding features without validation.
 | M7 — Performance evaluation | Repeatable sequential/parallel benchmark suite | Profiling, cache locality, throughput, scaling | Planned |
 | M8 — Hardening and documentation | Edge-case tests, sanitiser runs, design and benchmark reports | Testing discipline and engineering communication | Planned |
 
+## Learning progress
+
+- Stage 00 — Environment and build fundamentals: initial experiment set
+  completed and recorded.
+- Stage 01 — C++ fundamentals: Lessons 01–09 completed. The experiments cover
+  types and aliases; operators; conditions and loops; functions; references
+  and pointers; const correctness; arrays and strings; scope and lifetime; and
+  introductory stack/heap allocation.
+- Stage 02 — Object-oriented programming: next learning stage; not started.
+  Classes and objects are deliberately taught here, not in Stage 01.
+- Stage 03 — Memory management: planned deeper treatment of RAII, ownership,
+  smart pointers, and exception-safe resource management. Stage 01's stack/heap
+  and `unique_ptr` examples are introductions only.
+
+The current learning status is maintained in
+[`LEARNING_PATH.md`](LEARNING_PATH.md) and the per-stage experiment READMEs.
+
 ## M1 — CSR graph storage
 
 The first engine component is a directed graph represented with two contiguous

@@ -2,39 +2,39 @@
 
 This directory contains small, standalone experiments used to learn the C++
 language, standard library, compilation model, memory management, and
-concurrency concepts needed by GraphForge.
+concurrency concepts needed by GraphForge. These source files and notes are
+intentional repository content and should be committed to GitHub.
 
-These are intentional source-code learning materials and should be committed
-to GitHub. **Do not add a blanket ignore rule for `experiments/`.** The root
-`.gitignore` excludes generated build directories and known compiler outputs,
-not the experiment source code or Markdown notes.
+Do not add a blanket ignore rule for `experiments/`. The root `.gitignore`
+excludes local `build/` directories and known generated compiler outputs while
+keeping experiment source code and Markdown documentation visible.
 
 ## Learning stages
 
-| Directory | Focus |
-|---|---|
-| `00_environment/` | Compiler pipeline, linking, symbols, ODR, CMake |
-| `01_cpp_fundamentals/` | Types, functions, references, pointers, const correctness |
-| `02_object_oriented_programming/` | Classes, objects, encapsulation, constructors, polymorphism |
-| `03_memory_management/` | Lifetime, RAII, ownership, smart pointers |
-| `04_stl/` | Containers, iterators, algorithms, complexity |
-| `05_lambdas/` | Closures, capture modes, callbacks |
-| `06_templates/` | Generic programming, templates, concepts |
-| `07_move_semantics/` | Copy/move operations and efficient resource transfer |
-| `08_multithreading/` | Thread lifecycle and worker execution |
-| `09_synchronization/` | Mutexes, locks, condition variables |
-| `10_atomic_operations/` | Atomics, compare-and-swap, memory ordering |
-| `11_futures_promises/` | Asynchronous execution and result propagation |
-| `12_parallel_programming/` | Scheduling, partitioning, parallel algorithms |
-| `13_performance/` | Profiling, benchmarking, cache and memory behaviour |
-| `14_design_patterns/` | Reusable design and execution patterns |
+| Directory | Focus | Current status |
+|---|---|---|
+| `00_environment/` | Compiler pipeline, linking, symbols, ODR, CMake | Initial experiment set completed |
+| `01_cpp_fundamentals/` | Types, operators, control flow, functions, references, pointers, const, arrays, strings, scope, lifetime, introductory allocation | **Lessons 01–09 completed** |
+| `02_object_oriented_programming/` | Classes, objects, encapsulation, constructors, object relationships, polymorphism | **Next stage; not started** |
+| `03_memory_management/` | RAII, ownership, smart pointers, exception safety, resource lifetime | Planned; deeper treatment than Stage 01 introduction |
+| `04_stl/` | Containers, iterators, algorithms, complexity | Planned |
+| `05_lambdas/` | Closures, capture modes, callbacks | Planned |
+| `06_templates/` | Generic programming, templates, concepts | Planned |
+| `07_move_semantics/` | Copy/move operations and efficient resource transfer | Planned |
+| `08_multithreading/` | Thread lifecycle and worker execution | Planned |
+| `09_synchronization/` | Mutexes, locks, condition variables | Planned |
+| `10_atomic_operations/` | Atomics, compare-and-swap, memory ordering | Planned |
+| `11_futures_promises/` | Asynchronous execution and result propagation | Planned |
+| `12_parallel_programming/` | Scheduling, partitioning, parallel algorithms | Planned |
+| `13_performance/` | Profiling, benchmarking, cache and memory behaviour | Planned |
+| `14_design_patterns/` | Reusable design and execution patterns | Planned |
 
 See [the full learning path](../docs/LEARNING_PATH.md).
 
 ## Build-output convention
 
-Keep generated files out of the source directories. For a standalone experiment,
-use a local `build/` directory:
+Keep generated files out of source directories. For a standalone experiment,
+run the following from that experiment's directory:
 
 ```bash
 mkdir -p build
@@ -50,4 +50,9 @@ cmake --build build -j"$(nproc)"
 ```
 
 All nested `build/` directories are ignored by Git. Source files, headers,
-README files, and other useful learning notes remain tracked.
+README files, and useful learning notes remain tracked.
+
+## Learning rule
+
+Understand the concept, demonstrate it in a focused experiment, record the
+result, and then apply it to GraphForge when the implementation needs it.
