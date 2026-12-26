@@ -28,18 +28,21 @@ keeping source code and Markdown notes visible on GitHub.
 | 00 — Environment | Compilation pipeline, object files, linking, symbols, translation units, ODR, CMake | Understand how the project is compiled and linked | Initial experiment set completed |
 | 01 — C++ fundamentals | Types, operators, control flow, functions, references, pointers, `const`, arrays, strings, scope, lifetime, introductory allocation | Vertex/edge types and safe API usage | **Completed: Lessons 01–09** |
 | 02 — Object-oriented programming | Classes, encapsulation, constructors, composition, inheritance, polymorphism, interfaces, SOLID | Design the `Graph` type and reusable components | **Completed: Lessons 01–12** |
-| 03 — Memory management | Object/resource lifetime, RAII, ownership, smart pointers, exception safety, Rule of Zero/Three/Five | Safe graph storage and resource ownership | **Next learning stage** |
-| 04 — STL | Containers, iterators, algorithms, complexity | CSR arrays, BFS frontier, graph utilities | Planned |
+| 03 — Memory management | Object/resource lifetime, RAII, allocation, ownership, smart pointers, copy/move operations, Rule of Zero/Three/Five | Safe graph storage and resource ownership | **Completed: Lessons 01–10** |
+| 04 — STL | Containers, iterators, algorithms, complexity, invalidation | CSR arrays, BFS frontier, graph utilities | **Next learning stage** |
 | 05 — Lambdas | Capture modes, closures, generic lambdas, callbacks | Work submission and algorithm callbacks | Planned |
 | 06 — Templates | Function/class templates, deduction, specialisation, concepts | Reusable utilities and typed execution interfaces | Planned |
-| 07 — Move semantics | Value categories, copy/move constructors and assignment, `std::move`, `std::forward` | Efficient movement of graph and task data | Planned; builds on Stage 03 foundations |
-| 08 — Multithreading | `std::thread`, `std::jthread`, thread lifecycle, joining, worker ownership | Initial worker execution model | Planned |
-| 09 — Synchronization | Mutexes, lock guards, `unique_lock`, condition variables, deadlocks | Safe task queues and shared state | Planned |
-| 10 — Atomic operations | Atomic types, compare-and-swap, memory ordering, contention | Parallel work coordination and counters | Planned |
-| 11 — Futures and promises | `std::future`, `std::promise`, `std::packaged_task`, `std::async` | Result propagation and asynchronous operations | Planned |
-| 12 — Parallel programming | Work partitioning, scheduling, data races, reductions, load balancing | Parallel BFS and PageRank | Planned |
+| 07 — Advanced move semantics | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Efficient movement of graph and task data | Planned; extends Stage 03 foundations |
+| 08 — Multithreading | `std::thread`, `std::jthread`, thread lifecycle, joining | Initial worker execution model | Planned |
+| 09 — Synchronization | Mutexes, locks, condition variables, deadlocks | Safe task queues and shared state | Planned |
+| 10 — Atomic operations | Atomics, compare-and-swap, memory ordering, contention | Parallel work coordination and counters | Planned |
+| 11 — Futures and promises | Futures, promises, packaged tasks, asynchronous execution | Result propagation and asynchronous operations | Planned |
+| 12 — Parallel programming | Work partitioning, scheduling, reductions, data races, load balancing | Parallel BFS and PageRank | Planned |
 | 13 — Performance | Benchmarking, profiling, cache locality, memory bandwidth, false sharing | Identify and remove measured bottlenecks | Planned |
 | 14 — Design patterns | Strategy, factory, executor/thread-pool patterns, dependency management | Keep algorithms and execution backends maintainable | Planned |
+
+The detailed lesson sequence and build instructions are maintained in each
+stage-level README. This document is the cross-stage overview.
 
 ## Stage 00 — Environment and build fundamentals
 
@@ -101,26 +104,67 @@ The experiment index and build convention are documented in
 The OOP examples use graph-algorithm names to illustrate design. They do not
 implement complete BFS or PageRank computations.
 
-## Stage 03 — Memory management (next)
+## Stage 03 — Memory management (completed: Lessons 01–10)
 
-Stage 03 develops resource ownership and lifetime in depth. It will cover
-owning versus non-owning handles, RAII, `std::unique_ptr`, `std::shared_ptr`,
-`std::weak_ptr`, copy operations, exception safety, and the Rule of
-Zero/Three/Five. The introductory `unique_ptr` example in Stage 02 is a starting
-point, not a substitute for this stage.
+Stage 03 develops object and resource lifetime, RAII, ownership contracts,
+smart pointers, copy/move operations, and resource-safe class design. All ten
+lesson programs have been implemented, compiled, and run. The AddressSanitizer
+leak demonstration was also run and LeakSanitizer reported the intentionally
+unreleased allocation.
+
+| Lesson | Experiment | Main concepts |
+|---|---|---|
+| 01 | Object lifetime and storage duration | Automatic, static, and dynamic storage duration; pointer versus object lifetime |
+| 02 | RAII | Resource acquisition in constructors, cleanup in destructors, early return, file-handle ownership |
+| 03 | Dynamic memory management | `new`/`delete`, `new[]`/`delete[]`, leaks, dangling pointers, double deletion, sanitizers |
+| 04 | `std::unique_ptr` | Exclusive ownership, `make_unique`, transfer, borrowing, reset, arrays |
+| 05 | `std::shared_ptr` | Shared ownership, strong reference counts, control-block concepts |
+| 06 | `std::weak_ptr` | Non-owning observation, `lock()`, expired references, cycle prevention |
+| 07 | Ownership and resource management | Owning versus borrowing APIs, references, optional pointers, ownership transfer |
+| 08 | Copy semantics | Shallow/deep copy, copy constructor, copy assignment, self-assignment |
+| 09 | Move semantics | Rvalue references, `std::move`, move construction/assignment, moved-from state |
+| 10 | Rule of Zero, Three and Five | Manual resource-management rules and `std::vector`-based Rule of Zero |
+
+See [`experiments/03_memory_management/README.md`](../experiments/03_memory_management/README.md)
+for the detailed lesson index, sanitizer command, and GraphForge design guidance.
+
+Stage 03 introduces move operations as part of resource ownership. Stage 07
+later revisits value categories, forwarding references, perfect forwarding,
+copy elision, and the interaction between `noexcept` and generic code.
+
+## Stage 04 — Standard Template Library (next)
+
+Stage 04 will study standard containers and algorithms systematically. It
+builds on the earlier introductions to `std::vector`, `std::array`, and
+`std::string`, and adds container complexity, iterator invalidation, and
+container-selection trade-offs.
+
+The planned sequence covers:
+
+1. `std::vector`
+2. `std::array`
+3. `std::deque`
+4. `std::list`
+5. `std::map`
+6. `std::unordered_map`
+7. `std::set`
+8. `std::unordered_set`
+9. Iterators
+10. STL algorithms
+11. Complexity and container selection
 
 The stage guide is
-[`experiments/03_memory_management/README.md`](../experiments/03_memory_management/README.md).
-Stage 07 later revisits move semantics, value categories, and forwarding in
-greater depth; Stage 03 introduces only the ownership and move-operation
-foundations needed for resource management.
+[`experiments/04_stl/README.md`](../experiments/04_stl/README.md). In GraphForge,
+particular attention will be paid to contiguous storage for CSR offsets and
+destinations, frontier data structures for BFS, and the performance implications
+of allocation behaviour and cache locality.
 
-## Stages 04–07 — Standard library and modern C++
+## Stages 05–07 — Generic and modern C++
 
-Study the STL systematically, then lambdas, templates, and move semantics.
-Completion means being able to select suitable containers, understand their
-complexity and invalidation rules, write generic reusable components, and avoid
-unnecessary copying.
+Study lambdas and callable objects, then templates and generic programming.
+Stage 07 provides an advanced treatment of move semantics and perfect
+forwarding; it is deliberately separate from the resource-ownership move
+operations introduced in Stage 03.
 
 ## Stages 08–12 — Concurrency and parallel programming
 

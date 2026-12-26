@@ -16,11 +16,11 @@ keeping experiment source code and Markdown documentation visible.
 | `00_environment/` | Compiler pipeline, linking, symbols, ODR, CMake | Initial experiment set completed |
 | `01_cpp_fundamentals/` | Types, operators, control flow, functions, pointers, const, arrays, strings, scope, lifetime, introductory allocation | **Lessons 01–09 completed** |
 | `02_object_oriented_programming/` | Classes, object lifetime, encapsulation, composition, inheritance, polymorphism, interfaces, SOLID | **Lessons 01–12 completed** |
-| `03_memory_management/` | RAII, ownership, smart pointers, exception safety, Rule of Zero/Three/Five | **Next learning stage** |
-| `04_stl/` | Containers, iterators, algorithms, complexity | Planned |
+| `03_memory_management/` | Object lifetime, RAII, dynamic allocation, smart pointers, ownership, copy/move semantics, Rule of Zero/Three/Five | **Lessons 01–10 completed** |
+| `04_stl/` | Containers, iterators, algorithms, complexity, container selection | **Next learning stage** |
 | `05_lambdas/` | Closures, capture modes, callbacks | Planned |
 | `06_templates/` | Generic programming, templates, concepts | Planned |
-| `07_move_semantics/` | Value categories, copy/move operations, forwarding | Planned; deeper follow-on to Stage 03 foundations |
+| `07_move_semantics/` | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Planned; advanced follow-on to Stage 03 |
 | `08_multithreading/` | Thread lifecycle and worker execution | Planned |
 | `09_synchronization/` | Mutexes, locks, condition variables | Planned |
 | `10_atomic_operations/` | Atomics, compare-and-swap, memory ordering | Planned |
@@ -52,8 +52,17 @@ cmake --build build -j"$(nproc)"
 All nested `build/` directories are ignored by Git. Source files, headers,
 README files, and useful learning notes remain tracked.
 
+For sanitizer experiments, use the documented sanitizer flags and keep the
+intentionally faulty demonstration programs separate from normal experiments.
+For example, Stage 03's `leak_demo.cpp` intentionally leaks memory and is
+compiled separately with AddressSanitizer/LeakSanitizer.
+
 ## Learning workflow
 
 Understand the concept, demonstrate it in a focused experiment, inspect the
 result, and then apply it to GraphForge when the implementation needs it. Keep
 experiments small enough that the behaviour being studied is clear.
+
+Stage-level READMEs are the source of truth for lesson order, experiment names,
+build commands, and stage completion status. The curriculum overview is
+maintained in [the learning path](../docs/LEARNING_PATH.md).

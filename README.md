@@ -8,12 +8,13 @@ algorithms on multicore CPUs. The intended progression is to build a compact
 sequential engine first, then introduce parallel execution and measured
 optimisations.
 
-> **Current status:** The environment/build experiments and the first two C++
-> learning stages are complete. Stage 02 contains 12 implemented and executed
-> object-oriented programming experiments. Stage 03 — Memory Management — is
-> the next learning stage. The initial `Graph` interface declaration exists in
-> `include/graphforge/graph.hpp`, but the CSR implementation, graph algorithms,
-> root build, automated tests, and benchmark executable are not yet complete.
+> **Current status:** The environment/build experiments and Stages 01–03 of the
+> C++ learning curriculum are complete. Stage 03 contains ten implemented and
+> executed memory-management experiments. Stage 04 — Standard Template Library
+> (STL) — is the next learning stage. The initial `Graph` interface declaration
+> exists in `include/graphforge/graph.hpp`, but the CSR implementation, graph
+> algorithms, root build, automated tests, and benchmark executable are not yet
+> complete.
 
 ## Project goals
 
@@ -105,20 +106,26 @@ See [the C++ learning path](docs/LEARNING_PATH.md) and
 | 00 | Environment and build fundamentals | Initial experiment set completed |
 | 01 | C++ fundamentals | **Completed — Lessons 01–09** |
 | 02 | Object-oriented programming | **Completed — Lessons 01–12** |
-| 03 | Memory management and resource ownership | **Next learning stage** |
-| 04–07 | STL, lambdas, templates, move semantics | Planned |
+| 03 | Memory management and resource ownership | **Completed — Lessons 01–10** |
+| 04 | Standard Template Library (STL) | **Next learning stage** |
+| 05–06 | Lambdas and templates | Planned |
+| 07 | Advanced move semantics and perfect forwarding | Planned; extends Stage 03 foundations |
 | 08–12 | Multithreading and parallel programming | Planned |
-| 13–14 | Performance and design patterns | Planned |
+| 13–14 | Performance engineering and design patterns | Planned |
 
 Stage 02 covers classes, constructors/destructors, encapsulation, object
 relationships, inheritance, runtime polymorphism, abstract interfaces, virtual
 destructors, and SOLID principles. Its experiment index is in
 [`experiments/02_object_oriented_programming/README.md`](experiments/02_object_oriented_programming/README.md).
 
-The Stage 01 stack/heap experiment and Stage 02 smart-pointer example are
-introductions only. Stage 03 develops RAII, ownership contracts, smart-pointer
-selection, exception safety, and the Rule of Zero/Three/Five in depth. Stage 07
-then studies move semantics and value categories systematically.
+Stage 03 covers object lifetime, RAII, manual dynamic allocation, leak detection,
+smart-pointer ownership, borrowing, copy semantics, move semantics, and the
+Rule of Zero/Three/Five. See
+[`experiments/03_memory_management/README.md`](experiments/03_memory_management/README.md).
+
+Stage 04 will study standard containers, iterators, algorithms, complexity, and
+container selection in depth. In particular, `std::vector`, contiguous storage,
+and complexity analysis will inform the CSR graph representation.
 
 ## Current engine implementation status
 
@@ -129,7 +136,8 @@ then studies move semantics and value categories systematically.
 | CMake executable and static-library experiments | Completed initial set |
 | Stage 01 — C++ fundamentals | Lessons 01–09 implemented, compiled, and run |
 | Stage 02 — Object-oriented programming | Lessons 01–12 implemented, compiled, and run |
-| Stage 03 — Memory management | Next learning stage; not started |
+| Stage 03 — Memory management | Lessons 01–10 implemented, compiled, and run |
+| Stage 04 — STL | Planned; not started |
 | Graph public interface | Initial declaration scaffold exists |
 | CSR graph construction | Planned; not implemented |
 | Sequential BFS | Planned; not implemented |

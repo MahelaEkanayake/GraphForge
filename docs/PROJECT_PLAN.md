@@ -11,7 +11,7 @@ priority over adding features without validation.
 
 | Milestone | Deliverable | Main concepts | Status |
 |---|---|---|---|
-| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake | Initial setup and learning stages 00–02 recorded |
+| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake, C++ foundations, OOP, resource management | Learning stages 00–03 recorded; **complete for the current setup** |
 | M1 — Graph storage | Validated CSR graph representation and tests | Classes, `std::vector`, `std::span`, RAII, input validation | Interface scaffold only |
 | M2 — Sequential BFS | BFS implementation with deterministic correctness tests | Queue/frontier, complexity, const access | Planned |
 | M3 — Sequential PageRank | Iterative PageRank implementation with convergence criteria | Numerical computation, vector operations | Planned |
@@ -23,21 +23,29 @@ priority over adding features without validation.
 
 ## Learning progress
 
+The learning laboratory and the engine implementation are related but separate
+tracks. Completing a language-learning stage does not mean that the corresponding
+engine component is implemented.
+
 - Stage 00 — Environment and build fundamentals: initial experiment set
-  completed and recorded.
+  completed and recorded. It covers preprocessing, object files, linking,
+  symbols, translation units, ODR, and CMake.
 - Stage 01 — C++ fundamentals: Lessons 01–09 completed. The experiments cover
   types and aliases; operators; conditions and loops; functions; references
   and pointers; const correctness; arrays and strings; scope and lifetime; and
   introductory stack/heap allocation.
 - Stage 02 — Object-oriented programming: Lessons 01–12 completed. The
-  experiments cover classes and object lifetime; encapsulation; `this` and
-  static members; composition and aggregation; inheritance; overriding and
-  runtime polymorphism; abstract interfaces; virtual destructors; and SOLID
-  principles.
-- Stage 03 — Memory management: next learning stage. It will develop RAII,
-  ownership contracts, smart pointers, copy/resource semantics, exception
-  safety, and the Rule of Zero/Three/Five. Stage 01 and Stage 02 memory examples
-  are introductions only.
+  experiments cover classes, constructors/destructors, encapsulation,
+  composition/aggregation, inheritance, polymorphism, abstract interfaces,
+  virtual destructors, and SOLID principles.
+- Stage 03 — Memory management: Lessons 01–10 completed. The experiments cover
+  object lifetime, RAII, dynamic allocation and leak detection, smart pointers,
+  ownership/borrowing, copy and move operations, and the Rule of Zero/Three/Five.
+- Stage 04 — Standard Template Library: next learning stage. It will study
+  containers, iterators, algorithms, complexity, invalidation, and selection
+  trade-offs.
+- Stages 05–14 — Lambdas, templates, advanced move semantics, concurrency,
+  parallel programming, performance engineering, and design patterns: planned.
 
 The current learning status is maintained in
 [`LEARNING_PATH.md`](LEARNING_PATH.md) and the per-stage experiment READMEs.
