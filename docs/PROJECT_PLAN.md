@@ -11,7 +11,7 @@ priority over adding features without validation.
 
 | Milestone | Deliverable | Main concepts | Status |
 |---|---|---|---|
-| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake | Initial setup complete |
+| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake | Initial setup and learning stages 00–02 recorded |
 | M1 — Graph storage | Validated CSR graph representation and tests | Classes, `std::vector`, `std::span`, RAII, input validation | Interface scaffold only |
 | M2 — Sequential BFS | BFS implementation with deterministic correctness tests | Queue/frontier, complexity, const access | Planned |
 | M3 — Sequential PageRank | Iterative PageRank implementation with convergence criteria | Numerical computation, vector operations | Planned |
@@ -29,11 +29,15 @@ priority over adding features without validation.
   types and aliases; operators; conditions and loops; functions; references
   and pointers; const correctness; arrays and strings; scope and lifetime; and
   introductory stack/heap allocation.
-- Stage 02 — Object-oriented programming: next learning stage; not started.
-  Classes and objects are deliberately taught here, not in Stage 01.
-- Stage 03 — Memory management: planned deeper treatment of RAII, ownership,
-  smart pointers, and exception-safe resource management. Stage 01's stack/heap
-  and `unique_ptr` examples are introductions only.
+- Stage 02 — Object-oriented programming: Lessons 01–12 completed. The
+  experiments cover classes and object lifetime; encapsulation; `this` and
+  static members; composition and aggregation; inheritance; overriding and
+  runtime polymorphism; abstract interfaces; virtual destructors; and SOLID
+  principles.
+- Stage 03 — Memory management: next learning stage. It will develop RAII,
+  ownership contracts, smart pointers, copy/resource semantics, exception
+  safety, and the Rule of Zero/Three/Five. Stage 01 and Stage 02 memory examples
+  are introductions only.
 
 The current learning status is maintained in
 [`LEARNING_PATH.md`](LEARNING_PATH.md) and the per-stage experiment READMEs.
@@ -47,11 +51,12 @@ arrays:
   half-open range `[offsets[v], offsets[v + 1])`.
 - `destinations`: length `E`; stores the destination vertex for every edge.
 
-The current public declaration is in `include/graphforge/graph.hpp`. It declares
-a `Graph` class, a 32-bit vertex identifier, an edge pair, vertex/edge count
-accessors, and a read-only `std::span` neighbour view. The constructor is
-currently declared to accept `const std::vector<Edge>&`. The implementation,
-input validation, and tests remain to be written.
+The initial public declaration is in `include/graphforge/graph.hpp`. It
+currently declares a `Graph` class, a 32-bit vertex identifier, an edge pair,
+vertex/edge count accessors, and a read-only `std::span` neighbour view. The
+constructor is declared to accept `const std::vector<Edge>&`. The declaration
+is a scaffold only: the implementation, input validation, and tests remain to
+be written.
 
 Construction is expected to take O(V + E) time using edge counts, prefix sums,
 and a fill pass. This complexity and the input contract must be verified by

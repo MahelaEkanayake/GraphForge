@@ -1,12 +1,12 @@
 # C++ Learning Experiments
 
-This directory contains small, standalone experiments used to learn the C++
+This directory contains focused, standalone experiments used to learn the C++
 language, standard library, compilation model, memory management, and
-concurrency concepts needed by GraphForge. These source files and notes are
+concurrency concepts needed by GraphForge. The source files and notes are
 intentional repository content and should be committed to GitHub.
 
 Do not add a blanket ignore rule for `experiments/`. The root `.gitignore`
-excludes local `build/` directories and known generated compiler outputs while
+excludes local `build/` directories and generated compiler outputs while
 keeping experiment source code and Markdown documentation visible.
 
 ## Learning stages
@@ -14,13 +14,13 @@ keeping experiment source code and Markdown documentation visible.
 | Directory | Focus | Current status |
 |---|---|---|
 | `00_environment/` | Compiler pipeline, linking, symbols, ODR, CMake | Initial experiment set completed |
-| `01_cpp_fundamentals/` | Types, operators, control flow, functions, references, pointers, const, arrays, strings, scope, lifetime, introductory allocation | **Lessons 01–09 completed** |
-| `02_object_oriented_programming/` | Classes, objects, encapsulation, constructors, object relationships, polymorphism | **Next stage; not started** |
-| `03_memory_management/` | RAII, ownership, smart pointers, exception safety, resource lifetime | Planned; deeper treatment than Stage 01 introduction |
+| `01_cpp_fundamentals/` | Types, operators, control flow, functions, pointers, const, arrays, strings, scope, lifetime, introductory allocation | **Lessons 01–09 completed** |
+| `02_object_oriented_programming/` | Classes, object lifetime, encapsulation, composition, inheritance, polymorphism, interfaces, SOLID | **Lessons 01–12 completed** |
+| `03_memory_management/` | RAII, ownership, smart pointers, exception safety, Rule of Zero/Three/Five | **Next learning stage** |
 | `04_stl/` | Containers, iterators, algorithms, complexity | Planned |
 | `05_lambdas/` | Closures, capture modes, callbacks | Planned |
 | `06_templates/` | Generic programming, templates, concepts | Planned |
-| `07_move_semantics/` | Copy/move operations and efficient resource transfer | Planned |
+| `07_move_semantics/` | Value categories, copy/move operations, forwarding | Planned; deeper follow-on to Stage 03 foundations |
 | `08_multithreading/` | Thread lifecycle and worker execution | Planned |
 | `09_synchronization/` | Mutexes, locks, condition variables | Planned |
 | `10_atomic_operations/` | Atomics, compare-and-swap, memory ordering | Planned |
@@ -33,8 +33,8 @@ See [the full learning path](../docs/LEARNING_PATH.md).
 
 ## Build-output convention
 
-Keep generated files out of source directories. For a standalone experiment,
-run the following from that experiment's directory:
+Keep generated files out of source directories. From an individual experiment
+directory, use:
 
 ```bash
 mkdir -p build
@@ -52,7 +52,8 @@ cmake --build build -j"$(nproc)"
 All nested `build/` directories are ignored by Git. Source files, headers,
 README files, and useful learning notes remain tracked.
 
-## Learning rule
+## Learning workflow
 
-Understand the concept, demonstrate it in a focused experiment, record the
-result, and then apply it to GraphForge when the implementation needs it.
+Understand the concept, demonstrate it in a focused experiment, inspect the
+result, and then apply it to GraphForge when the implementation needs it. Keep
+experiments small enough that the behaviour being studied is clear.

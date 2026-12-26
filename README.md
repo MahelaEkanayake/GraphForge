@@ -4,15 +4,16 @@
 
 GraphForge is an educational systems-programming project focused on the design,
 implementation, correctness, and performance measurement of graph-processing
-algorithms on multicore CPUs. The project will begin with a compact sequential
-engine and progressively introduce parallel execution and performance
-optimisation.
+algorithms on multicore CPUs. The intended progression is to build a compact
+sequential engine first, then introduce parallel execution and measured
+optimisations.
 
-> **Project status:** Early development. The environment experiments and the
-> first nine C++ fundamentals experiments are complete. The next learning
-> stage is object-oriented programming. The initial `Graph` interface is
-> present in `include/graphforge/graph.hpp`; its CSR implementation and graph
-> algorithms have not yet been completed.
+> **Current status:** The environment/build experiments and the first two C++
+> learning stages are complete. Stage 02 contains 12 implemented and executed
+> object-oriented programming experiments. Stage 03 — Memory Management — is
+> the next learning stage. The initial `Graph` interface declaration exists in
+> `include/graphforge/graph.hpp`, but the CSR implementation, graph algorithms,
+> root build, automated tests, and benchmark executable are not yet complete.
 
 ## Project goals
 
@@ -55,7 +56,7 @@ GraphForge/
 ├── benchmarks/               # Performance benchmarks
 ├── data/                     # Small sample graph inputs
 ├── docs/
-│   ├── LEARNING_PATH.md      # C++ learning curriculum
+│   ├── LEARNING_PATH.md      # C++ learning curriculum and progress
 │   ├── PROJECT_PLAN.md       # Engineering milestones and status
 │   └── design/               # Architecture and data-structure notes
 └── experiments/              # Standalone C++ learning experiments
@@ -77,18 +78,17 @@ GraphForge/
 ```
 
 The `experiments/` directory is intentional project content and should be
-committed to GitHub. Its source files and experiment notes are tracked. Generated
+committed to GitHub. Source files and Markdown notes are tracked; generated
 executables and build outputs are excluded by `.gitignore`.
 
-## Learning and implementation workflow
+## Learning workflow
 
-The project uses two connected tracks:
+The repository has two connected tracks:
 
 1. **Learning laboratory — `experiments/`:** small, isolated programs used to
    understand one C++ concept or systems behaviour at a time.
-2. **GraphForge engine — repository root:** reusable production-style code that
-   applies those concepts to graph storage, algorithms, parallel execution, and
-   performance measurement.
+2. **GraphForge engine — repository root:** reusable code that applies those
+   concepts to graph storage, algorithms, parallel execution, and performance.
 
 The intended cycle is:
 
@@ -98,29 +98,48 @@ correctness → measure performance.**
 See [the C++ learning path](docs/LEARNING_PATH.md) and
 [the engineering plan](docs/PROJECT_PLAN.md).
 
-## Current development status
+## Current learning progress
+
+| Stage | Focus | Status |
+|---|---|---|
+| 00 | Environment and build fundamentals | Initial experiment set completed |
+| 01 | C++ fundamentals | **Completed — Lessons 01–09** |
+| 02 | Object-oriented programming | **Completed — Lessons 01–12** |
+| 03 | Memory management and resource ownership | **Next learning stage** |
+| 04–07 | STL, lambdas, templates, move semantics | Planned |
+| 08–12 | Multithreading and parallel programming | Planned |
+| 13–14 | Performance and design patterns | Planned |
+
+Stage 02 covers classes, constructors/destructors, encapsulation, object
+relationships, inheritance, runtime polymorphism, abstract interfaces, virtual
+destructors, and SOLID principles. Its experiment index is in
+[`experiments/02_object_oriented_programming/README.md`](experiments/02_object_oriented_programming/README.md).
+
+The Stage 01 stack/heap experiment and Stage 02 smart-pointer example are
+introductions only. Stage 03 develops RAII, ownership contracts, smart-pointer
+selection, exception safety, and the Rule of Zero/Three/Five in depth. Stage 07
+then studies move semantics and value categories systematically.
+
+## Current engine implementation status
 
 | Component | Status |
 |---|---|
-| C++20 compiler and toolchain experiments | Completed initial set |
-| Multi-translation-unit compilation and linking | Completed initial set |
-| Header guards and ODR experiments | Completed initial set |
-| CMake executable and library-target experiments | Completed initial set |
-| Stage 01 — C++ fundamentals | Lessons 01–09 implemented and run |
-| Stage 02 — Object-oriented programming | Next learning stage; not started |
-| Graph public interface | Initial declaration created |
+| C++20 compiler and toolchain experiments | Initial set completed |
+| Multi-translation-unit compilation, linking, symbols, and ODR experiments | Completed initial set |
+| CMake executable and static-library experiments | Completed initial set |
+| Stage 01 — C++ fundamentals | Lessons 01–09 implemented, compiled, and run |
+| Stage 02 — Object-oriented programming | Lessons 01–12 implemented, compiled, and run |
+| Stage 03 — Memory management | Next learning stage; not started |
+| Graph public interface | Initial declaration scaffold exists |
 | CSR graph construction | Planned; not implemented |
-| Sequential BFS | Planned |
-| Sequential PageRank | Planned |
-| Thread pool and parallel algorithms | Planned |
-| Automated tests and benchmarks | Planned |
+| Sequential BFS | Planned; not implemented |
+| Sequential PageRank | Planned; not implemented |
+| Thread pool and parallel algorithms | Planned; not implemented |
+| Automated engine tests and benchmarks | Planned; not implemented |
 
-Classes and objects are deliberately taught in Stage 02, not repeated in Stage 01.
-The Stage 01 stack/heap experiment is an introduction; deeper RAII, ownership,
-and smart-pointer design remain in Stage 03.
-
-For the next learning and implementation steps, see [the C++ learning path](docs/LEARNING_PATH.md)
-and [the project plan](docs/PROJECT_PLAN.md).
+The learning experiments demonstrate language and design concepts. They do not
+constitute a completed graph-processing engine: the BFS and PageRank examples
+in Stage 02 are interface/design demonstrations, not full graph algorithms.
 
 ## Building the current experiments
 
@@ -155,11 +174,12 @@ wired into the root CMake project.
 ## Git and generated files
 
 Commit source code, headers, documentation, test inputs, and experiment notes.
-Do not commit compiler outputs or generated build directories. The repository
-`.gitignore` excludes common compiled artifacts, nested `build/` directories,
-and the extensionless executables created by the initial environment exercises.
+Do not commit compiler outputs or generated build directories. The root
+`.gitignore` excludes nested `build/` directories, common compiled artifacts,
+and the extensionless executables created by the initial environment
+experiments.
 
-When adding a new standalone experiment, prefer an output path such as
+For every new standalone experiment, prefer an output path such as
 `build/my_experiment` rather than creating an executable beside its source file.
 
 ## Development principles
