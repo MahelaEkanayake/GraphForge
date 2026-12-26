@@ -28,18 +28,6 @@
 *.s
 
 # ==========================================
-# Extensionless Experiment Executables
-# ==========================================
-
-/experiments/00_environment/hello
-/experiments/00_environment/multi_file/multi_file
-/experiments/00_environment/multi_file/multi_file_static
-/experiments/00_environment/odr_experiment/odr_test
-/experiments/00_environment/odr_experiment/odr_fixed
-
-/experiments/01_cpp_fundamentals/01_types_and_aliases/types_experiment
-
-# ==========================================
 # IDE and Editor Files
 # ==========================================
 

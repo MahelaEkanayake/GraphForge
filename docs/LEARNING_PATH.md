@@ -29,7 +29,7 @@ keeping source code and Markdown notes visible on GitHub.
 | 01 — C++ fundamentals | Types, operators, control flow, functions, references, pointers, `const`, arrays, strings, scope, lifetime, introductory allocation | Vertex/edge types and safe API usage | **Completed: Lessons 01–09** |
 | 02 — Object-oriented programming | Classes, encapsulation, constructors, composition, inheritance, polymorphism, interfaces, SOLID | Design the `Graph` type and reusable components | **Completed: Lessons 01–12** |
 | 03 — Memory management | Object/resource lifetime, RAII, allocation, ownership, smart pointers, copy/move operations, Rule of Zero/Three/Five | Safe graph storage and resource ownership | **Completed: Lessons 01–10** |
-| 04 — STL | Containers, iterators, algorithms, complexity, invalidation | CSR arrays, BFS frontier, graph utilities | **Next learning stage** |
+| 04 — STL | Containers, iterators, algorithms, complexity, invalidation, memory behaviour, utilities, hashing, allocators/PMR | CSR arrays, BFS frontier, graph utilities, graph input and memory strategy | **Completed: Lessons 01–15** |
 | 05 — Lambdas | Capture modes, closures, generic lambdas, callbacks | Work submission and algorithm callbacks | Planned |
 | 06 — Templates | Function/class templates, deduction, specialisation, concepts | Reusable utilities and typed execution interfaces | Planned |
 | 07 — Advanced move semantics | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Efficient movement of graph and task data | Planned; extends Stage 03 foundations |
@@ -132,32 +132,45 @@ Stage 03 introduces move operations as part of resource ownership. Stage 07
 later revisits value categories, forwarding references, perfect forwarding,
 copy elision, and the interaction between `noexcept` and generic code.
 
-## Stage 04 — Standard Template Library (next)
+## Stage 04 — Standard Template Library (completed: Lessons 01–15)
 
-Stage 04 will study standard containers and algorithms systematically. It
-builds on the earlier introductions to `std::vector`, `std::array`, and
-`std::string`, and adds container complexity, iterator invalidation, and
-container-selection trade-offs.
+Stage 04 has 15 implemented, compiled, and executed C++20 experiments. It
+covers sequence and associative containers, iterators and invalidation, STL
+algorithms, container adaptors, complexity and memory behaviour, modern
+utilities, custom comparators and hashing, and allocators/PMR.
 
-The planned sequence covers:
-
-1. `std::vector`
-2. `std::array`
-3. `std::deque`
-4. `std::list`
-5. `std::map`
-6. `std::unordered_map`
-7. `std::set`
-8. `std::unordered_set`
-9. Iterators
-10. STL algorithms
-11. Complexity and container selection
+| Lesson | Topic | Main concepts |
+|---|---|---|
+| 01 | `std::vector` | Contiguous storage, size/capacity, reserve/resize, insertion and invalidation |
+| 02 | `std::array` | Fixed extent, contiguous storage, `data`, `fill` |
+| 03 | `std::deque` | Efficient end operations, random access, segmented storage |
+| 04 | `std::list` | Linked nodes, bidirectional traversal, iterator stability and locality |
+| 05 | `std::map` | Ordered key/value storage, lookup, bounds and comparator equivalence |
+| 06 | `std::unordered_map` | Hashing, collisions, buckets, load factor and rehashing |
+| 07 | `std::set` | Unique ordered values, lookup and range operations |
+| 08 | `std::unordered_set` | Hash-based membership, uniqueness and bucket management |
+| 09 | Iterators | Categories, utilities, const/reverse traversal and invalidation |
+| 10 | STL algorithms | Search, sort, transform, erase/remove, numeric and min/max operations |
+| 11 | Container adaptors | Stack, queue, max/min priority queues and graph use cases |
+| 12 | Container selection | Big-O, cache locality, memory overhead and measured comparisons |
+| 13 | Modern utilities | Pair, tuple, optional, variant and string view |
+| 14 | Custom comparators and hashing | Strict weak ordering, custom hash and equality predicates |
+| 15 | Allocators and PMR | Standard allocators, memory resources, monotonic and pool allocation |
 
 The stage guide is
-[`experiments/04_stl/README.md`](../experiments/04_stl/README.md). In GraphForge,
-particular attention will be paid to contiguous storage for CSR offsets and
-destinations, frontier data structures for BFS, and the performance implications
-of allocation behaviour and cache locality.
+[`experiments/04_stl/README.md`](../experiments/04_stl/README.md). The recorded
+container benchmark showed substantially faster sequential traversal for a
+vector than for a list in the tested workload, while unordered-set lookup was
+fastest among the three tested membership approaches. The allocation experiment
+reduced PMR vector allocation requests from 18 to 1 by reserving known capacity.
+These are machine- and workload-specific observations, not universal
+performance guarantees.
+
+For GraphForge, the stage informs the initial use of contiguous vectors for CSR
+arrays, a dense visited vector, vector-backed traversal frontiers where
+appropriate, a min-priority queue for distance-ordered work, and PMR only when
+allocation patterns and object lifetimes justify it. The graph engine itself
+remains a separate implementation track.
 
 ## Stages 05–07 — Generic and modern C++
 

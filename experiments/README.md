@@ -17,7 +17,7 @@ keeping experiment source code and Markdown documentation visible.
 | `01_cpp_fundamentals/` | Types, operators, control flow, functions, pointers, const, arrays, strings, scope, lifetime, introductory allocation | **Lessons 01–09 completed** |
 | `02_object_oriented_programming/` | Classes, object lifetime, encapsulation, composition, inheritance, polymorphism, interfaces, SOLID | **Lessons 01–12 completed** |
 | `03_memory_management/` | Object lifetime, RAII, dynamic allocation, smart pointers, ownership, copy/move semantics, Rule of Zero/Three/Five | **Lessons 01–10 completed** |
-| `04_stl/` | Containers, iterators, algorithms, complexity, container selection | **Next learning stage** |
+| `04_stl/` | Containers, iterators, algorithms, complexity, memory behaviour, utilities, hashing, allocators/PMR | **Lessons 01–15 completed** |
 | `05_lambdas/` | Closures, capture modes, callbacks | Planned |
 | `06_templates/` | Generic programming, templates, concepts | Planned |
 | `07_move_semantics/` | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Planned; advanced follow-on to Stage 03 |
@@ -28,6 +28,11 @@ keeping experiment source code and Markdown documentation visible.
 | `12_parallel_programming/` | Scheduling, partitioning, parallel algorithms | Planned |
 | `13_performance/` | Profiling, benchmarking, cache and memory behaviour | Planned |
 | `14_design_patterns/` | Reusable design and execution patterns | Planned |
+
+Stage 04 includes 15 standalone experiments, from sequence and associative
+containers through iterators, algorithms, memory behaviour, custom hashing,
+and PMR. Its stage guide records the lesson index and the observed benchmark
+results: [Stage 04 — STL](04_stl/README.md).
 
 See [the full learning path](../docs/LEARNING_PATH.md).
 

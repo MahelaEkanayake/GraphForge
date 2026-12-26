@@ -8,11 +8,11 @@ algorithms on multicore CPUs. The intended progression is to build a compact
 sequential engine first, then introduce parallel execution and measured
 optimisations.
 
-> **Current status:** The environment/build experiments and Stages 01–03 of the
-> C++ learning curriculum are complete. Stage 03 contains ten implemented and
-> executed memory-management experiments. Stage 04 — Standard Template Library
-> (STL) — is the next learning stage. The initial `Graph` interface declaration
-> exists in `include/graphforge/graph.hpp`, but the CSR implementation, graph
+> **Current status:** The environment/build experiments and Stages 01–04 of the
+> C++ learning curriculum are complete. Stage 04 contains 15 implemented and
+> executed STL experiments covering containers, iterators, algorithms, memory
+> behaviour, modern utilities, hashing, and PMR. The initial `Graph` interface
+> declaration exists in `include/graphforge/graph.hpp`, but the CSR implementation, graph
 > algorithms, root build, automated tests, and benchmark executable are not yet
 > complete.
 
@@ -107,7 +107,7 @@ See [the C++ learning path](docs/LEARNING_PATH.md) and
 | 01 | C++ fundamentals | **Completed — Lessons 01–09** |
 | 02 | Object-oriented programming | **Completed — Lessons 01–12** |
 | 03 | Memory management and resource ownership | **Completed — Lessons 01–10** |
-| 04 | Standard Template Library (STL) | **Next learning stage** |
+| 04 | Standard Template Library (STL) | **Completed — Lessons 01–15** |
 | 05–06 | Lambdas and templates | Planned |
 | 07 | Advanced move semantics and perfect forwarding | Planned; extends Stage 03 foundations |
 | 08–12 | Multithreading and parallel programming | Planned |
@@ -123,9 +123,14 @@ smart-pointer ownership, borrowing, copy semantics, move semantics, and the
 Rule of Zero/Three/Five. See
 [`experiments/03_memory_management/README.md`](experiments/03_memory_management/README.md).
 
-Stage 04 will study standard containers, iterators, algorithms, complexity, and
-container selection in depth. In particular, `std::vector`, contiguous storage,
-and complexity analysis will inform the CSR graph representation.
+Stage 04 covers 15 STL experiments, including sequence and associative
+containers, iterators, algorithms, container adaptors, memory behaviour, modern
+utilities, custom comparators and hashing, and allocators/PMR. The experiments
+include measured container-selection and allocation comparisons. See
+[`experiments/04_stl/README.md`](experiments/04_stl/README.md) for the lesson
+index, results, and GraphForge design implications. In particular,
+`std::vector`, contiguous storage, and complexity analysis will inform the CSR
+graph representation.
 
 ## Current engine implementation status
 
@@ -137,7 +142,7 @@ and complexity analysis will inform the CSR graph representation.
 | Stage 01 — C++ fundamentals | Lessons 01–09 implemented, compiled, and run |
 | Stage 02 — Object-oriented programming | Lessons 01–12 implemented, compiled, and run |
 | Stage 03 — Memory management | Lessons 01–10 implemented, compiled, and run |
-| Stage 04 — STL | Planned; not started |
+| Stage 04 — STL | Lessons 01–15 implemented, compiled, and run |
 | Graph public interface | Initial declaration scaffold exists |
 | CSR graph construction | Planned; not implemented |
 | Sequential BFS | Planned; not implemented |

@@ -11,7 +11,7 @@ priority over adding features without validation.
 
 | Milestone | Deliverable | Main concepts | Status |
 |---|---|---|---|
-| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake, C++ foundations, OOP, resource management | Learning stages 00–03 recorded; **complete for the current setup** |
+| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake, C++ foundations, OOP, resource management, STL | Learning stages 00–04 recorded; **complete for the current setup** |
 | M1 — Graph storage | Validated CSR graph representation and tests | Classes, `std::vector`, `std::span`, RAII, input validation | Interface scaffold only |
 | M2 — Sequential BFS | BFS implementation with deterministic correctness tests | Queue/frontier, complexity, const access | Planned |
 | M3 — Sequential PageRank | Iterative PageRank implementation with convergence criteria | Numerical computation, vector operations | Planned |
@@ -41,9 +41,11 @@ engine component is implemented.
 - Stage 03 — Memory management: Lessons 01–10 completed. The experiments cover
   object lifetime, RAII, dynamic allocation and leak detection, smart pointers,
   ownership/borrowing, copy and move operations, and the Rule of Zero/Three/Five.
-- Stage 04 — Standard Template Library: next learning stage. It will study
-  containers, iterators, algorithms, complexity, invalidation, and selection
-  trade-offs.
+- Stage 04 — Standard Template Library: Lessons 01–15 completed. The experiments
+  cover sequence and associative containers, iterators, algorithms, container
+  adaptors, complexity and cache locality, modern utilities, custom comparators
+  and hashing, and allocators/PMR. The stage includes container and allocation
+  measurements; these are recorded as machine-specific observations.
 - Stages 05–14 — Lambdas, templates, advanced move semantics, concurrency,
   parallel programming, performance engineering, and design patterns: planned.
 
