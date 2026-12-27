@@ -19,7 +19,7 @@ keeping experiment source code and Markdown documentation visible.
 | `03_memory_management/` | Object lifetime, RAII, dynamic allocation, smart pointers, ownership, copy/move semantics, Rule of Zero/Three/Five | **Lessons 01–10 completed** |
 | `04_stl/` | Containers, iterators, algorithms, complexity, memory behaviour, utilities, hashing, allocators/PMR | **Lessons 01–15 completed** |
 | `05_lambdas/` | Closures, capture modes, callable objects, STL algorithms, lifetime, performance | **Lessons 01–12 completed** |
-| `06_templates/` | Generic programming, templates, concepts | Planned |
+| `06_templates/` | Function/class templates, deduction, variadic templates, forwarding, type traits, Concepts, compile-time programming | **Lessons 01–12 completed** |
 | `07_move_semantics/` | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Planned; advanced follow-on to Stage 03 |
 | `08_multithreading/` | Thread lifecycle and worker execution | Planned |
 | `09_synchronization/` | Mutexes, locks, condition variables | Planned |
@@ -40,6 +40,14 @@ STL algorithm integration, lifetime safety, callable abstractions, and
 performance observations. Its stage guide records the lesson index,
 GraphForge application notes, and measured results:
 [Stage 05 — Lambdas and Callable Objects](05_lambdas/README.md).
+
+Stage 06 includes 12 standalone experiments covering function and class
+templates, deduction, specialisation, variadic templates, fold expressions,
+perfect forwarding, type traits, C++20 Concepts, and compile-time programming.
+Its final experiment integrates the techniques in a small GraphForge-style
+component; it is not the production CSR engine. The stage guide records the
+lesson map, build commands, and design limitations:
+[Stage 06 — Templates and Generic Programming](06_templates/README.md).
 
 See [the full learning path](../docs/LEARNING_PATH.md).
 

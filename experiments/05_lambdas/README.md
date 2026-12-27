@@ -145,6 +145,9 @@ a separate implementation track described in
 
 ## Next stage
 
-Proceed to Stage 06 — Templates and Generic Programming. Its experiment guide
-will be added when that stage begins. The complete curriculum overview is in
+Stage 06 — Templates and Generic Programming — is now complete with 12
+implemented and executed experiments. Proceed to Stage 07 — Advanced Move
+Semantics. The Stage 06 guide is in
+[`experiments/06_templates/README.md`](../06_templates/README.md), and the
+complete curriculum overview is in
 [`docs/LEARNING_PATH.md`](../../docs/LEARNING_PATH.md).

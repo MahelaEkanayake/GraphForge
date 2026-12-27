@@ -11,7 +11,7 @@ priority over adding features without validation.
 
 | Milestone | Deliverable | Main concepts | Status |
 |---|---|---|---|
-| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake, C++ foundations, OOP, resource management, STL, lambdas | Learning stages 00–05 recorded; **complete for the current setup** |
+| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake, C++ foundations, OOP, resource management, STL, lambdas, templates and generic programming | Learning stages 00–06 recorded; **complete for the current setup** |
 | M1 — Graph storage | Validated CSR graph representation and tests | Classes, `std::vector`, `std::span`, RAII, input validation | Interface scaffold only |
 | M2 — Sequential BFS | BFS implementation with deterministic correctness tests | Queue/frontier, complexity, const access | Planned |
 | M3 — Sequential PageRank | Iterative PageRank implementation with convergence criteria | Numerical computation, vector operations | Planned |
@@ -52,8 +52,15 @@ engine component is implemented.
   ownership, function objects, `std::function`, performance measurements, and a
   standalone sequential GraphForge-style analysis. The benchmark observations
   are recorded with their workload and portability limitations.
-- Stages 06–14 — Templates, advanced move semantics, concurrency, parallel
-  programming, performance engineering, and design patterns: planned.
+- Stage 06 — Templates and generic programming: Lessons 01–12 completed. The
+  experiments cover function/class templates, argument deduction, template
+  specialisation, variadic packs, fold expressions, perfect forwarding, type
+  traits, C++20 Concepts and constraints, and compile-time programming. The
+  final lesson integrates constrained metric storage, graph-node insertion,
+  generic invocation, event logging, and compile-time node indices. This is a
+  learning component; it does not complete the production CSR engine.
+- Stages 07–14 — Advanced move semantics, concurrency, parallel programming,
+  performance engineering, and design patterns: planned.
 
 The current learning status is maintained in
 [`LEARNING_PATH.md`](LEARNING_PATH.md) and the per-stage experiment READMEs.

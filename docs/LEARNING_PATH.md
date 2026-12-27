@@ -31,7 +31,7 @@ keeping source code and Markdown notes visible on GitHub.
 | 03 — Memory management | Object/resource lifetime, RAII, allocation, ownership, smart pointers, copy/move operations, Rule of Zero/Three/Five | Safe graph storage and resource ownership | **Completed: Lessons 01–10** |
 | 04 — STL | Containers, iterators, algorithms, complexity, invalidation, memory behaviour, utilities, hashing, allocators/PMR | CSR arrays, BFS frontier, graph utilities, graph input and memory strategy | **Completed: Lessons 01–15** |
 | 05 — Lambdas | Closures, capture modes, generic/compile-time lambdas, callable objects, lifetime, performance | Algorithm predicates, transformations, callbacks, and task ownership | **Completed: Lessons 01–12** |
-| 06 — Templates | Function/class templates, deduction, specialisation, concepts | Reusable utilities and typed execution interfaces | Planned |
+| 06 — Templates | Templates, deduction, specialisation, parameter packs, forwarding, type traits, Concepts, compile-time programming | Reusable typed utilities, constrained interfaces, generic graph operations | **Completed: Lessons 01–12** |
 | 07 — Advanced move semantics | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Efficient movement of graph and task data | Planned; extends Stage 03 foundations |
 | 08 — Multithreading | `std::thread`, `std::jthread`, thread lifecycle, joining | Initial worker execution model | Planned |
 | 09 — Synchronization | Mutexes, locks, condition variables, deadlocks | Safe task queues and shared state | Planned |
@@ -208,12 +208,42 @@ machine- and workload-specific; the stage guide records the values and
 benchmark limitations. The initial optimized benchmark was discarded because
 its predictable loop could be optimized away.
 
-## Stages 06–07 — Templates and advanced move semantics
+## Stage 06 — Templates and generic programming (completed: Lessons 01–12)
 
-Stage 06 studies templates and generic programming. Stage 07 provides an
-advanced treatment of value categories, forwarding references, `std::move`,
-`std::forward`, and copy elision; it is deliberately separate from the
-resource-ownership move operations introduced in Stage 03.
+Stage 06 progresses from basic function and class templates to constrained
+generic interfaces and compile-time programming. All 12 lesson programs
+have been implemented, compiled, and executed with C++20 and compiler
+warnings enabled. The final lesson integrates the techniques in a small
+GraphForge-style component.
+
+| Lesson | Experiment | Main concepts |
+|---|---|---|
+| 01 | Function templates | Function-template syntax, deduction, explicit arguments, generic operations |
+| 02 | Template argument deduction | By-value, reference, pointer, const-reference, and forwarding-reference deduction |
+| 03 | Multiple template parameters | Multiple type parameters, mixed-type operations, non-type parameters, array extents |
+| 04 | Class templates | Class-template instantiation, generic value/pair/container types, const access and insertion |
+| 05 | Template specialisation | Primary, full and partial class-template specialisation; function-template overloading |
+| 06 | Variadic templates | Parameter packs, `sizeof...`, recursive expansion, base cases, generic event logging |
+| 07 | Parameter packs and fold expressions | Unary/binary left/right folds, logical and comma folds, empty-pack identities |
+| 08 | Perfect forwarding | Forwarding references, reference collapsing, `std::move`, `std::forward`, `decltype(auto)`, factories |
+| 09 | Type traits | Type properties, transformations, conditional types, convertibility and constructibility |
+| 10 | Concepts and constraints | Standard/custom Concepts, requires-clauses, requires-expressions, constrained overloads |
+| 11 | Template metaprogramming | Recursive template computation, `constexpr`, `consteval`, integer/index sequences, tuple expansion |
+| 12 | GraphForge template integration | Constrained metric series, graph-node storage, forwarding, generic invocation, event logging, compile-time indices |
+
+The stage guide is
+[`experiments/06_templates/README.md`](../experiments/06_templates/README.md).
+Its integration example is a learning component, not the production CSR
+engine: it does not implement graph edges, adjacency storage, BFS, PageRank,
+or parallel execution. The guide documents the vector-reference invalidation
+and numeric-precision considerations of the demonstration.
+
+## Stage 07 — Advanced move semantics
+
+Stage 07 provides a deeper treatment of value categories, forwarding
+references, `std::move`, `std::forward`, and copy elision. It extends the
+resource-ownership move operations introduced in Stage 03 and builds on the
+perfect-forwarding foundations studied in Stage 06.
 
 ## Stages 08–12 — Concurrency and parallel programming
 

@@ -8,11 +8,13 @@ algorithms on multicore CPUs. The intended progression is to build a compact
 sequential engine first, then introduce parallel execution and measured
 optimisations.
 
-> **Current status:** The environment/build experiments and Stages 01–05 of the
-> C++ learning curriculum are complete. Stage 05 contains 12 implemented and
-> executed lambda experiments covering closure objects, capture semantics,
-> generic and compile-time lambdas, STL algorithms, lifetime safety, callable
-> wrappers, performance observations, and a standalone graph-analysis example.
+> **Current status:** The environment/build experiments and Stages 01–06 of the
+> C++ learning curriculum are complete. Stage 06 contains 12 implemented and
+> executed template/generic-programming experiments covering template deduction,
+> class templates, specialisation, variadic templates, fold expressions, perfect
+> forwarding, type traits, Concepts, and compile-time programming. Its final
+> experiment integrates these techniques in a reusable GraphForge-style learning
+> component. This component is not the production CSR graph engine.
 > The initial `Graph` interface declaration exists in
 > `include/graphforge/graph.hpp`, but the production CSR implementation, graph
 > algorithms, root build, automated tests, and benchmark executable are not yet
@@ -111,7 +113,7 @@ See [the C++ learning path](docs/LEARNING_PATH.md) and
 | 03 | Memory management and resource ownership | **Completed — Lessons 01–10** |
 | 04 | Standard Template Library (STL) | **Completed — Lessons 01–15** |
 | 05 | Lambdas and callable objects | **Completed — Lessons 01–12** |
-| 06 | Templates and generic programming | Planned |
+| 06 | Templates and generic programming | **Completed — Lessons 01–12** |
 | 07 | Advanced move semantics and perfect forwarding | Planned; extends Stage 03 foundations |
 | 08–12 | Multithreading and parallel programming | Planned |
 | 13–14 | Performance engineering and design patterns | Planned |
@@ -143,6 +145,16 @@ not the production CSR engine. See
 [`experiments/05_lambdas/README.md`](experiments/05_lambdas/README.md) for the
 lesson index, observed measurements, and design guidance.
 
+Stage 06 covers 12 template and generic-programming experiments, including
+function/class templates, deduction, specialisation, parameter packs, fold
+expressions, perfect forwarding, type traits, C++20 Concepts, and compile-time
+programming. The final experiment combines constrained metric storage, graph
+node insertion, generic invocation, event logging, and compile-time node-index
+generation. It remains a learning component rather than the production graph
+engine. See
+[`experiments/06_templates/README.md`](experiments/06_templates/README.md) for
+the lesson index, build commands, and design limitations.
+
 ## Learning and engine implementation status
 
 | Component | Status |
@@ -155,6 +167,7 @@ lesson index, observed measurements, and design guidance.
 | Stage 03 — Memory management | Lessons 01–10 implemented, compiled, and run |
 | Stage 04 — STL | Lessons 01–15 implemented, compiled, and run |
 | Stage 05 — Lambdas and callable objects | Lessons 01–12 implemented, compiled, and run |
+| Stage 06 — Templates and generic programming | Lessons 01–12 implemented, compiled, and run |
 | Graph public interface | Initial declaration scaffold exists |
 | CSR graph construction | Planned; not implemented |
 | Sequential BFS | Planned; not implemented |
