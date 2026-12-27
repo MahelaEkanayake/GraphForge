@@ -8,11 +8,13 @@ algorithms on multicore CPUs. The intended progression is to build a compact
 sequential engine first, then introduce parallel execution and measured
 optimisations.
 
-> **Current status:** The environment/build experiments and Stages 01–04 of the
-> C++ learning curriculum are complete. Stage 04 contains 15 implemented and
-> executed STL experiments covering containers, iterators, algorithms, memory
-> behaviour, modern utilities, hashing, and PMR. The initial `Graph` interface
-> declaration exists in `include/graphforge/graph.hpp`, but the CSR implementation, graph
+> **Current status:** The environment/build experiments and Stages 01–05 of the
+> C++ learning curriculum are complete. Stage 05 contains 12 implemented and
+> executed lambda experiments covering closure objects, capture semantics,
+> generic and compile-time lambdas, STL algorithms, lifetime safety, callable
+> wrappers, performance observations, and a standalone graph-analysis example.
+> The initial `Graph` interface declaration exists in
+> `include/graphforge/graph.hpp`, but the production CSR implementation, graph
 > algorithms, root build, automated tests, and benchmark executable are not yet
 > complete.
 
@@ -108,7 +110,8 @@ See [the C++ learning path](docs/LEARNING_PATH.md) and
 | 02 | Object-oriented programming | **Completed — Lessons 01–12** |
 | 03 | Memory management and resource ownership | **Completed — Lessons 01–10** |
 | 04 | Standard Template Library (STL) | **Completed — Lessons 01–15** |
-| 05–06 | Lambdas and templates | Planned |
+| 05 | Lambdas and callable objects | **Completed — Lessons 01–12** |
+| 06 | Templates and generic programming | Planned |
 | 07 | Advanced move semantics and perfect forwarding | Planned; extends Stage 03 foundations |
 | 08–12 | Multithreading and parallel programming | Planned |
 | 13–14 | Performance engineering and design patterns | Planned |
@@ -132,7 +135,15 @@ index, results, and GraphForge design implications. In particular,
 `std::vector`, contiguous storage, and complexity analysis will inform the CSR
 graph representation.
 
-## Current engine implementation status
+Stage 05 covers 12 lambda and callable-object experiments, from closure and
+capture semantics through generic/compile-time lambdas, STL algorithm
+integration, lifetime safety, `std::function`, and performance measurement.
+The final experiment is a standalone sequential adjacency-list analysis; it is
+not the production CSR engine. See
+[`experiments/05_lambdas/README.md`](experiments/05_lambdas/README.md) for the
+lesson index, observed measurements, and design guidance.
+
+## Learning and engine implementation status
 
 | Component | Status |
 |---|---|
@@ -143,6 +154,7 @@ graph representation.
 | Stage 02 — Object-oriented programming | Lessons 01–12 implemented, compiled, and run |
 | Stage 03 — Memory management | Lessons 01–10 implemented, compiled, and run |
 | Stage 04 — STL | Lessons 01–15 implemented, compiled, and run |
+| Stage 05 — Lambdas and callable objects | Lessons 01–12 implemented, compiled, and run |
 | Graph public interface | Initial declaration scaffold exists |
 | CSR graph construction | Planned; not implemented |
 | Sequential BFS | Planned; not implemented |
@@ -188,9 +200,9 @@ wired into the root CMake project.
 
 Commit source code, headers, documentation, test inputs, and experiment notes.
 Do not commit compiler outputs or generated build directories. The root
-`.gitignore` excludes nested `build/` directories, common compiled artifacts,
-and the extensionless executables created by the initial environment
-experiments.
+`.gitignore` excludes nested `build/` directories and common compiled
+artifacts. Keep generated executables inside a local `build/` directory; do not
+rely on machine-local Git exclude settings for repository-wide ignore rules.
 
 For every new standalone experiment, prefer an output path such as
 `build/my_experiment` rather than creating an executable beside its source file.

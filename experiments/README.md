@@ -18,7 +18,7 @@ keeping experiment source code and Markdown documentation visible.
 | `02_object_oriented_programming/` | Classes, object lifetime, encapsulation, composition, inheritance, polymorphism, interfaces, SOLID | **Lessons 01–12 completed** |
 | `03_memory_management/` | Object lifetime, RAII, dynamic allocation, smart pointers, ownership, copy/move semantics, Rule of Zero/Three/Five | **Lessons 01–10 completed** |
 | `04_stl/` | Containers, iterators, algorithms, complexity, memory behaviour, utilities, hashing, allocators/PMR | **Lessons 01–15 completed** |
-| `05_lambdas/` | Closures, capture modes, callbacks | Planned |
+| `05_lambdas/` | Closures, capture modes, callable objects, STL algorithms, lifetime, performance | **Lessons 01–12 completed** |
 | `06_templates/` | Generic programming, templates, concepts | Planned |
 | `07_move_semantics/` | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Planned; advanced follow-on to Stage 03 |
 | `08_multithreading/` | Thread lifecycle and worker execution | Planned |
@@ -31,8 +31,15 @@ keeping experiment source code and Markdown documentation visible.
 
 Stage 04 includes 15 standalone experiments, from sequence and associative
 containers through iterators, algorithms, memory behaviour, custom hashing,
-and PMR. Its stage guide records the lesson index and the observed benchmark
+and PMR. Its stage guide records the lesson index and observed benchmark
 results: [Stage 04 — STL](04_stl/README.md).
+
+Stage 05 includes 12 standalone experiments covering lambda syntax and closure
+objects, capture and ownership semantics, generic and compile-time lambdas,
+STL algorithm integration, lifetime safety, callable abstractions, and
+performance observations. Its stage guide records the lesson index,
+GraphForge application notes, and measured results:
+[Stage 05 — Lambdas and Callable Objects](05_lambdas/README.md).
 
 See [the full learning path](../docs/LEARNING_PATH.md).
 

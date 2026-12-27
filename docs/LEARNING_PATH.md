@@ -30,7 +30,7 @@ keeping source code and Markdown notes visible on GitHub.
 | 02 — Object-oriented programming | Classes, encapsulation, constructors, composition, inheritance, polymorphism, interfaces, SOLID | Design the `Graph` type and reusable components | **Completed: Lessons 01–12** |
 | 03 — Memory management | Object/resource lifetime, RAII, allocation, ownership, smart pointers, copy/move operations, Rule of Zero/Three/Five | Safe graph storage and resource ownership | **Completed: Lessons 01–10** |
 | 04 — STL | Containers, iterators, algorithms, complexity, invalidation, memory behaviour, utilities, hashing, allocators/PMR | CSR arrays, BFS frontier, graph utilities, graph input and memory strategy | **Completed: Lessons 01–15** |
-| 05 — Lambdas | Capture modes, closures, generic lambdas, callbacks | Work submission and algorithm callbacks | Planned |
+| 05 — Lambdas | Closures, capture modes, generic/compile-time lambdas, callable objects, lifetime, performance | Algorithm predicates, transformations, callbacks, and task ownership | **Completed: Lessons 01–12** |
 | 06 — Templates | Function/class templates, deduction, specialisation, concepts | Reusable utilities and typed execution interfaces | Planned |
 | 07 — Advanced move semantics | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Efficient movement of graph and task data | Planned; extends Stage 03 foundations |
 | 08 — Multithreading | `std::thread`, `std::jthread`, thread lifecycle, joining | Initial worker execution model | Planned |
@@ -172,12 +172,48 @@ appropriate, a min-priority queue for distance-ordered work, and PMR only when
 allocation patterns and object lifetimes justify it. The graph engine itself
 remains a separate implementation track.
 
-## Stages 05–07 — Generic and modern C++
+## Stage 05 — Lambdas and callable objects (completed: Lessons 01–12)
 
-Study lambdas and callable objects, then templates and generic programming.
-Stage 07 provides an advanced treatment of move semantics and perfect
-forwarding; it is deliberately separate from the resource-ownership move
-operations introduced in Stage 03.
+Stage 05 has 12 implemented, compiled, and executed C++20 experiments. It
+covers closure types and objects; value, reference, default, mixed, init, and
+move captures; mutable and generic lambdas; explicit return types; `constexpr`
+and `consteval`; STL algorithm callables; capture lifetime; function objects;
+`std::function` and type erasure; and callable performance measurements.
+
+| Lesson | Experiment | Main concepts |
+|---|---|---|
+| 01 | Lambda basics | Syntax, closure objects/types, call operators, return deduction |
+| 02 | Value and reference capture | Snapshot versus original-object access, mutation, lifetime basics |
+| 03 | Default capture modes | `[=]`, `[&]`, mixed captures, global/static variables, `this` considerations |
+| 04 | Mutable lambdas | Non-const call operator, captured state, closure copying |
+| 05 | Init and move captures | Init expressions, move ownership, `unique_ptr`, move-only closures |
+| 06 | Generic lambdas | `auto` parameters, generic call operators, generic predicates and comparators |
+| 07 | Explicit return and compile-time lambdas | Trailing return types, `constexpr`, `consteval`, `static_assert` |
+| 08 | Lambdas with STL algorithms | Predicates, comparators, transformations, reductions, erase-remove |
+| 09 | Lambda lifetime | Dangling captures, raw pointers, `this`/`*this`, `shared_ptr`/`weak_ptr` |
+| 10 | Function objects and `std::function` | Functors, function pointers, type erasure, callbacks, move-only limitation |
+| 11 | Lambda performance | Closure size, copy/move costs, optimized callable microbenchmark |
+| 12 | GraphForge integration | Sequential adjacency-list analysis using reusable lambdas and STL algorithms |
+
+See [`experiments/05_lambdas/README.md`](../experiments/05_lambdas/README.md)
+for the experiment directory names, build commands, measured observations,
+and GraphForge design implications. The final graph example is a standalone
+sequential demonstration; it does not implement the production CSR engine,
+BFS, PageRank, or parallel execution.
+
+The Stage 11 benchmark records one debug and one optimized run using five
+million state-dependent calls per repetition and five repetitions. The three
+callable approaches produced matching checksums. The measured times are
+machine- and workload-specific; the stage guide records the values and
+benchmark limitations. The initial optimized benchmark was discarded because
+its predictable loop could be optimized away.
+
+## Stages 06–07 — Templates and advanced move semantics
+
+Stage 06 studies templates and generic programming. Stage 07 provides an
+advanced treatment of value categories, forwarding references, `std::move`,
+`std::forward`, and copy elision; it is deliberately separate from the
+resource-ownership move operations introduced in Stage 03.
 
 ## Stages 08–12 — Concurrency and parallel programming
 

@@ -11,7 +11,7 @@ priority over adding features without validation.
 
 | Milestone | Deliverable | Main concepts | Status |
 |---|---|---|---|
-| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake, C++ foundations, OOP, resource management, STL | Learning stages 00–04 recorded; **complete for the current setup** |
+| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake, C++ foundations, OOP, resource management, STL, lambdas | Learning stages 00–05 recorded; **complete for the current setup** |
 | M1 — Graph storage | Validated CSR graph representation and tests | Classes, `std::vector`, `std::span`, RAII, input validation | Interface scaffold only |
 | M2 — Sequential BFS | BFS implementation with deterministic correctness tests | Queue/frontier, complexity, const access | Planned |
 | M3 — Sequential PageRank | Iterative PageRank implementation with convergence criteria | Numerical computation, vector operations | Planned |
@@ -46,8 +46,14 @@ engine component is implemented.
   adaptors, complexity and cache locality, modern utilities, custom comparators
   and hashing, and allocators/PMR. The stage includes container and allocation
   measurements; these are recorded as machine-specific observations.
-- Stages 05–14 — Lambdas, templates, advanced move semantics, concurrency,
-  parallel programming, performance engineering, and design patterns: planned.
+- Stage 05 — Lambdas and callable objects: Lessons 01–12 completed. The
+  experiments cover closure objects, capture modes, mutable/init/move captures,
+  generic and compile-time lambdas, STL algorithm integration, lifetime and
+  ownership, function objects, `std::function`, performance measurements, and a
+  standalone sequential GraphForge-style analysis. The benchmark observations
+  are recorded with their workload and portability limitations.
+- Stages 06–14 — Templates, advanced move semantics, concurrency, parallel
+  programming, performance engineering, and design patterns: planned.
 
 The current learning status is maintained in
 [`LEARNING_PATH.md`](LEARNING_PATH.md) and the per-stage experiment READMEs.
