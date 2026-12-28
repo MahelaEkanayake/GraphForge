@@ -165,7 +165,9 @@ queue ownership transfer, snapshot creation, and RAII audit logging. The queue
 is a single-threaded learning demonstration, not a production concurrent task
 executor. See
 [`experiments/07_move_semantics/README.md`](experiments/07_move_semantics/README.md)
-for the lesson index, build commands, and design limitations.
+for the lesson index, build commands, and design limitations. The complete
+Stage 07 source set can be rebuilt and executed with warnings treated as errors
+using [`experiments/07_move_semantics/verify_all.sh`](experiments/07_move_semantics/verify_all.sh).
 
 ## Learning and engine implementation status
 

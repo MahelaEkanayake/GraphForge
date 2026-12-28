@@ -11,13 +11,33 @@ together in a standalone GraphForge-style task-processing demonstration.
 The experiments use C++20 and the repository's standard warning flags:
 
 ```bash
+mkdir -p build
 g++ -std=c++20 -Wall -Wextra -Wpedantic main.cpp -o build/experiment
 ./build/experiment
 ```
 
-Run each command from the corresponding lesson directory. Create a local
-`build/` directory before compiling. Generated binaries, logs, and other build
-outputs must remain inside that directory and must not be committed.
+Run each command from the corresponding lesson directory. Generated binaries,
+logs, and other build outputs must remain inside that directory and must not be
+committed.
+
+### Verify the complete stage
+
+From this directory, run the verification script to compile and execute all 12
+experiments with warnings treated as errors:
+
+```bash
+./verify_all.sh
+```
+
+The script uses `${CXX:-g++}` and these flags:
+`-std=c++20 -Wall -Wextra -Wpedantic -Werror`. It creates each lesson's local
+`build/` directory before compiling and runs the program from its lesson
+directory. The working directory matters for Lessons 11 and 12 because those
+experiments write their demonstration files under `build/`.
+
+The Stage 07 source set was verified with GCC 14.2.0: all 12 experiments
+compiled with `-Werror` and executed successfully. Lesson 12 was also verified
+with the same warning-as-error policy in the user's GCC 15 environment.
 
 ## Learning objectives
 

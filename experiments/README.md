@@ -54,7 +54,10 @@ and assignment, `noexcept`, moved-from invariants, move-only types, copy elision
 move iterators, perfect forwarding, smart-pointer ownership, custom deleters,
 and RAII resource wrappers. Its final integration demonstrates move-aware task
 creation and single-threaded queue transfer; it is not a production concurrent
-executor. See [Stage 07 — Advanced Move Semantics and Resource Management]
+executor. Run `experiments/07_move_semantics/verify_all.sh` from the repository
+root (or `./verify_all.sh` from the stage directory) to compile and execute all
+12 Stage 07 experiments with warnings treated as errors. See
+[Stage 07 — Advanced Move Semantics and Resource Management]
 (07_move_semantics/README.md) for the lesson map and design notes.
 
 See [the full learning path](../docs/LEARNING_PATH.md).
