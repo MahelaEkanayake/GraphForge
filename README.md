@@ -8,13 +8,14 @@ algorithms on multicore CPUs. The intended progression is to build a compact
 sequential engine first, then introduce parallel execution and measured
 optimisations.
 
-> **Current status:** The environment/build experiments and Stages 01–06 of the
-> C++ learning curriculum are complete. Stage 06 contains 12 implemented and
-> executed template/generic-programming experiments covering template deduction,
-> class templates, specialisation, variadic templates, fold expressions, perfect
-> forwarding, type traits, Concepts, and compile-time programming. Its final
-> experiment integrates these techniques in a reusable GraphForge-style learning
-> component. This component is not the production CSR graph engine.
+> **Current status:** The environment/build experiments and Stages 01–07 of the
+> C++ learning curriculum are complete. Stage 07 adds 12 advanced move-semantics
+> experiments covering value categories, move construction/assignment,
+> `noexcept`, moved-from invariants, move-only types, copy elision, move iterators,
+> perfect forwarding, RAII, and resource ownership. Its final experiment
+> integrates move-aware tasks, queue transfer, snapshots, and an RAII audit log
+> in a standalone GraphForge-style demonstration. Stages 06–07 are learning
+> components; neither is the production CSR graph engine.
 > The initial `Graph` interface declaration exists in
 > `include/graphforge/graph.hpp`, but the production CSR implementation, graph
 > algorithms, root build, automated tests, and benchmark executable are not yet
@@ -114,7 +115,7 @@ See [the C++ learning path](docs/LEARNING_PATH.md) and
 | 04 | Standard Template Library (STL) | **Completed — Lessons 01–15** |
 | 05 | Lambdas and callable objects | **Completed — Lessons 01–12** |
 | 06 | Templates and generic programming | **Completed — Lessons 01–12** |
-| 07 | Advanced move semantics and perfect forwarding | Planned; extends Stage 03 foundations |
+| 07 | Advanced move semantics and perfect forwarding | **Completed — Lessons 01–12** |
 | 08–12 | Multithreading and parallel programming | Planned |
 | 13–14 | Performance engineering and design patterns | Planned |
 
@@ -155,6 +156,17 @@ engine. See
 [`experiments/06_templates/README.md`](experiments/06_templates/README.md) for
 the lesson index, build commands, and design limitations.
 
+Stage 07 covers 12 advanced move-semantics and resource-management experiments,
+including value categories, move construction and assignment, `noexcept`,
+moved-from invariants, move-only types, copy elision, move iterators, perfect
+forwarding, smart pointers, weak ownership, custom deleters, and RAII file
+handling. Its final integration demonstrates move-aware task creation, task
+queue ownership transfer, snapshot creation, and RAII audit logging. The queue
+is a single-threaded learning demonstration, not a production concurrent task
+executor. See
+[`experiments/07_move_semantics/README.md`](experiments/07_move_semantics/README.md)
+for the lesson index, build commands, and design limitations.
+
 ## Learning and engine implementation status
 
 | Component | Status |
@@ -168,6 +180,7 @@ the lesson index, build commands, and design limitations.
 | Stage 04 — STL | Lessons 01–15 implemented, compiled, and run |
 | Stage 05 — Lambdas and callable objects | Lessons 01–12 implemented, compiled, and run |
 | Stage 06 — Templates and generic programming | Lessons 01–12 implemented, compiled, and run |
+| Stage 07 — Advanced move semantics | Lessons 01–12 implemented, compiled, and run; final integration executed |
 | Graph public interface | Initial declaration scaffold exists |
 | CSR graph construction | Planned; not implemented |
 | Sequential BFS | Planned; not implemented |

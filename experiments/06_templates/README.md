@@ -121,7 +121,10 @@ The production CSR graph remains a separate implementation milestone. See
 
 ## Next stage
 
-Proceed to Stage 07 — Advanced Move Semantics. Stage 06 introduced forwarding
-references and `std::forward`; Stage 07 will deepen value-category reasoning,
-move operations, and copy elision. The cross-stage curriculum is maintained in
+Stage 07 — Advanced Move Semantics and Resource Management — is complete with
+12 implemented and executed experiments. Proceed to Stage 08 — Multithreading,
+which introduces thread lifecycle and the foundations for a concurrent GraphForge
+worker model. The Stage 07 guide is in
+[`experiments/07_move_semantics/README.md`](../07_move_semantics/README.md), and
+the cross-stage curriculum is maintained in
 [`docs/LEARNING_PATH.md`](../../docs/LEARNING_PATH.md).

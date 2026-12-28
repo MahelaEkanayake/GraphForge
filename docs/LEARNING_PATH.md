@@ -32,7 +32,7 @@ keeping source code and Markdown notes visible on GitHub.
 | 04 — STL | Containers, iterators, algorithms, complexity, invalidation, memory behaviour, utilities, hashing, allocators/PMR | CSR arrays, BFS frontier, graph utilities, graph input and memory strategy | **Completed: Lessons 01–15** |
 | 05 — Lambdas | Closures, capture modes, generic/compile-time lambdas, callable objects, lifetime, performance | Algorithm predicates, transformations, callbacks, and task ownership | **Completed: Lessons 01–12** |
 | 06 — Templates | Templates, deduction, specialisation, parameter packs, forwarding, type traits, Concepts, compile-time programming | Reusable typed utilities, constrained interfaces, generic graph operations | **Completed: Lessons 01–12** |
-| 07 — Advanced move semantics | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Efficient movement of graph and task data | Planned; extends Stage 03 foundations |
+| 07 — Advanced move semantics | Value categories, move operations, `noexcept`, move iterators, perfect forwarding, RAII | Efficient and safe ownership transfer for graph data and tasks | **Completed: Lessons 01–12** |
 | 08 — Multithreading | `std::thread`, `std::jthread`, thread lifecycle, joining | Initial worker execution model | Planned |
 | 09 — Synchronization | Mutexes, locks, condition variables, deadlocks | Safe task queues and shared state | Planned |
 | 10 — Atomic operations | Atomics, compare-and-swap, memory ordering, contention | Parallel work coordination and counters | Planned |
@@ -238,12 +238,54 @@ engine: it does not implement graph edges, adjacency storage, BFS, PageRank,
 or parallel execution. The guide documents the vector-reference invalidation
 and numeric-precision considerations of the demonstration.
 
-## Stage 07 — Advanced move semantics
+## Stage 07 — Advanced move semantics and resource management (completed: Lessons 01–12)
 
-Stage 07 provides a deeper treatment of value categories, forwarding
-references, `std::move`, `std::forward`, and copy elision. It extends the
-resource-ownership move operations introduced in Stage 03 and builds on the
-perfect-forwarding foundations studied in Stage 06.
+Stage 07 extends the ownership-focused move operations introduced in Stage 03
+and the forwarding foundations studied in Stage 06. All 12 standalone C++20
+experiments were compiled with `-Wall -Wextra -Wpedantic` and executed. The
+final integration demonstrates move-aware tasks, ownership transfer between
+single-threaded queues, return-by-value snapshots, and RAII audit logging. It
+is a learning component, not a production CSR graph engine or a thread-safe
+executor.
+
+| Lesson | Experiment directory | Main concepts |
+|---|---|---|
+| 01 | `01_value_categories/` | Lvalues, xvalues, prvalues, expression categories, `decltype`, reference binding |
+| 02 | `02_move_constructor/` | Move constructors, resource transfer, source-state invariants |
+| 03 | `03_move_assignment/` | Move assignment, releasing destination resources, self-move protection |
+| 04 | `04_rule_of_zero_three_five/` | Copy/move special members, deep copying, Rule of Zero, Three, and Five |
+| 05 | `05_noexcept_move_semantics/` | `noexcept`, `std::move_if_noexcept`, vector reallocation and exception safety |
+| 06 | `06_moved_from_objects/` | Valid but unspecified moved-from states, custom empty-state contracts, reuse |
+| 07 | `07_move_only_types/` | Deleted copy operations, `std::unique_ptr`, move-only task ownership |
+| 08 | `08_copy_elision/` | Guaranteed prvalue elision, NRVO, `-fno-elide-constructors` |
+| 09 | `09_move_iterators/` | `std::make_move_iterator`, `std::move`, `std::ranges::move`, container transfer |
+| 10 | `10_perfect_forwarding_revisited/` | Forwarding references, reference collapsing, `std::forward`, forwarding constructors, `std::invoke` |
+| 11 | `11_resource_management/` | `unique_ptr`, `shared_ptr`, `weak_ptr`, custom deleters, RAII file handles, exception cleanup |
+| 12 | `12_graphforge_integration/` | Move-only tasks, forwarding factories, queue transfer, invariants, snapshots, RAII audit log |
+
+Important design observations from the stage:
+
+- Defaulted move operations move class-type members, but scalar members are
+  copied. A class whose invariant relates a scalar (such as an ID or size) to an
+  owned resource may need custom move operations to reset the source metadata.
+- `std::move` and `std::forward` are casts; a resource is transferred only when
+  the receiving constructor, assignment operator, or function performs that
+  operation.
+- A move iterator exposes dereference as an rvalue reference. It does not erase
+  the source container; the source must be cleared or otherwise updated when
+  the application requires that behaviour.
+- `std::move` and `std::ranges::move` algorithms write into an existing output
+  range. Use insertion with move iterators when the destination container must
+  grow.
+- Moved-from standard-library objects are generally valid but their state may
+  be unspecified. User-defined types should document and preserve their own
+  invariants.
+- RAII is appropriate for files, locks, sockets, and other resources, not only
+  dynamically allocated memory. Shared ownership should be used only when a
+  genuinely shared lifetime is required.
+
+See [`experiments/07_move_semantics/README.md`](../experiments/07_move_semantics/README.md)
+for build commands and GraphForge design implications.
 
 ## Stages 08–12 — Concurrency and parallel programming
 

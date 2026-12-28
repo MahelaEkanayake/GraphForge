@@ -20,7 +20,7 @@ keeping experiment source code and Markdown documentation visible.
 | `04_stl/` | Containers, iterators, algorithms, complexity, memory behaviour, utilities, hashing, allocators/PMR | **Lessons 01–15 completed** |
 | `05_lambdas/` | Closures, capture modes, callable objects, STL algorithms, lifetime, performance | **Lessons 01–12 completed** |
 | `06_templates/` | Function/class templates, deduction, variadic templates, forwarding, type traits, Concepts, compile-time programming | **Lessons 01–12 completed** |
-| `07_move_semantics/` | Value categories, forwarding references, `std::move`, `std::forward`, copy elision | Planned; advanced follow-on to Stage 03 |
+| `07_move_semantics/` | Value categories, move operations, `noexcept`, move iterators, perfect forwarding, RAII | **Lessons 01–12 completed** |
 | `08_multithreading/` | Thread lifecycle and worker execution | Planned |
 | `09_synchronization/` | Mutexes, locks, condition variables | Planned |
 | `10_atomic_operations/` | Atomics, compare-and-swap, memory ordering | Planned |
@@ -48,6 +48,14 @@ Its final experiment integrates the techniques in a small GraphForge-style
 component; it is not the production CSR engine. The stage guide records the
 lesson map, build commands, and design limitations:
 [Stage 06 — Templates and Generic Programming](06_templates/README.md).
+
+Stage 07 includes 12 experiments covering value categories, move constructors
+and assignment, `noexcept`, moved-from invariants, move-only types, copy elision,
+move iterators, perfect forwarding, smart-pointer ownership, custom deleters,
+and RAII resource wrappers. Its final integration demonstrates move-aware task
+creation and single-threaded queue transfer; it is not a production concurrent
+executor. See [Stage 07 — Advanced Move Semantics and Resource Management]
+(07_move_semantics/README.md) for the lesson map and design notes.
 
 See [the full learning path](../docs/LEARNING_PATH.md).
 

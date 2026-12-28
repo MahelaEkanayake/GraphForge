@@ -11,7 +11,7 @@ priority over adding features without validation.
 
 | Milestone | Deliverable | Main concepts | Status |
 |---|---|---|---|
-| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake, C++ foundations, OOP, resource management, STL, lambdas, templates and generic programming | Learning stages 00–06 recorded; **complete for the current setup** |
+| M0 — Repository and learning setup | Repository layout, learning experiments, documentation, ignore rules | Toolchain, compilation, linking, CMake, C++ foundations, OOP, resource management, STL, lambdas, templates, generic programming, and advanced move semantics | Learning stages 00–07 recorded; **complete for the current setup** |
 | M1 — Graph storage | Validated CSR graph representation and tests | Classes, `std::vector`, `std::span`, RAII, input validation | Interface scaffold only |
 | M2 — Sequential BFS | BFS implementation with deterministic correctness tests | Queue/frontier, complexity, const access | Planned |
 | M3 — Sequential PageRank | Iterative PageRank implementation with convergence criteria | Numerical computation, vector operations | Planned |
@@ -59,8 +59,17 @@ engine component is implemented.
   final lesson integrates constrained metric storage, graph-node insertion,
   generic invocation, event logging, and compile-time node indices. This is a
   learning component; it does not complete the production CSR engine.
-- Stages 07–14 — Advanced move semantics, concurrency, parallel programming,
-  performance engineering, and design patterns: planned.
+- Stage 07 — Advanced move semantics and resource management: Lessons 01–12
+  completed. The experiments cover value categories, move construction and
+  assignment, `noexcept`, moved-from invariants, move-only types, copy elision,
+  move iterators, perfect forwarding, smart-pointer ownership, custom deleters,
+  RAII file handling, and exception cleanup. The final standalone integration
+  demonstrates move-aware task creation, transfer between single-threaded task
+  queues, snapshot creation, and RAII audit logging. It does not implement a
+  production thread-safe executor or the CSR graph engine.
+- Stages 08–14 — Multithreading, synchronisation, atomics, asynchronous result
+  handling, parallel programming, performance engineering, and design patterns:
+  planned.
 
 The current learning status is maintained in
 [`LEARNING_PATH.md`](LEARNING_PATH.md) and the per-stage experiment READMEs.
